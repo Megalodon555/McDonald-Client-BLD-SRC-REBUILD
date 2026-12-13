@@ -1,0 +1,28 @@
+me/perry/mcdonalds/mixin/mixins/MixinItemRenderer me/perry/mcdonalds/mixin/mixins/MixinItemRenderer
+	mc field_78455_a
+	renderArmFirstPerson (FFLnet/minecraft/util/EnumHandSide;)V func_187456_a
+	renderItemInFirstPerson (Lnet/minecraft/client/entity/AbstractClientPlayer;FFLnet/minecraft/util/EnumHand;FLnet/minecraft/item/ItemStack;F)V func_187457_a
+me/perry/mcdonalds/mixin/mixins/MixinRenderEnderCrystal me/perry/mcdonalds/mixin/mixins/MixinRenderEnderCrystal
+	ENDER_CRYSTAL_TEXTURES field_110787_a
+	modelEnderCrystal field_76995_b
+	modelEnderCrystalNoBase field_188316_g
+	doRender (Lnet/minecraft/entity/item/EntityEnderCrystal;DDDFF)V func_76986_a
+	getEntityTexture (Lnet/minecraft/entity/item/EntityEnderCrystal;)Lnet/minecraft/util/ResourceLocation; func_110775_a
+me/perry/mcdonalds/mixin/mixins/MixinRenderLivingBase me/perry/mcdonalds/mixin/mixins/MixinRenderLivingBase
+	LOGGER field_147923_a
+	mainModel field_77045_g
+	renderMarker field_188323_j
+	applyRotations (Lnet/minecraft/entity/EntityLivingBase;FFF)V func_77043_a
+	doRender (Lnet/minecraft/entity/EntityLivingBase;DDDFF)V func_76986_a
+	getSwingProgress (Lnet/minecraft/entity/EntityLivingBase;F)F func_77040_d
+	handleRotationFloat (Lnet/minecraft/entity/EntityLivingBase;F)F func_77044_a
+	interpolateRotation (FFF)F func_77034_a
+	isVisible (Lnet/minecraft/entity/EntityLivingBase;)Z func_193115_c
+	prepareScale (Lnet/minecraft/entity/EntityLivingBase;F)F func_188322_c
+	renderLayers (Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V func_177093_a
+	renderLivingAt (Lnet/minecraft/entity/EntityLivingBase;DDD)V func_77039_a
+	renderModel (Lnet/minecraft/entity/EntityLivingBase;FFFFFF)V func_77036_a
+	setDoRenderBrightness (Lnet/minecraft/entity/EntityLivingBase;F)Z func_177090_c
+	setScoreTeamColor (Lnet/minecraft/entity/EntityLivingBase;)Z func_177088_c
+	unsetBrightness ()V func_177091_f
+	unsetScoreTeamColor ()V func_180565_e

@@ -1,0 +1,63 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+
+version = '1.1.7'
+group = 'me.perry.mcdonalds'
+archivesBaseName = 'McDonalds-Client'
+
+sourceCompatibility = targetCompatibility = '1.8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+    accessTransformer = file('src/main/resources/META-INF/mcdonalds_at.cfg')
+}
+
+configurations {
+    embedded
+    implementation.extendsFrom embedded
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864'
+    embedded files('libs/mixin-0.7.11-SNAPSHOT.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += '-proc:none'
+}
+
+jar {
+    from({ configurations.embedded.collect { zipTree(it) } }) {
+        exclude 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+        exclude 'META-INF/services/javax.annotation.processing.Processor'
+    }
+    manifest {
+        attributes([
+            'FMLCorePlugin': 'me.perry.mcdonalds.mixin.McDonaldsMixinLoader',
+            'FMLCorePluginContainsFMLMod': 'true',
+            'ForceLoadAsMod': 'true',
+            'FMLAT': 'mcdonalds_at.cfg',
+            'TweakClass': 'org.spongepowered.asm.launch.MixinTweaker',
+            'TweakOrder': '0',
+            'MixinConfigs': 'mixins.mcdonalds.json'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(net.minecraftforge.gradle.userdev.tasks.RenameJarInPlace).configureEach {
+    if (name == 'reobfJar') {
+        extraMapping file('gradle/mixin-members.tsrg')
+    }
+}

@@ -1,0 +1,24 @@
+package me.perry.mcdonalds.features.modules.player;
+
+import me.perry.mcdonalds.features.modules.Module;
+
+public class MultiTask extends Module {
+   private static MultiTask INSTANCE = new MultiTask();
+
+   public MultiTask() {
+      super("MultiTask", "Allows you to eat while mining.", Module.Category.PLAYER, false, true, false);
+      this.setInstance();
+   }
+
+   public static MultiTask getInstance() {
+      if (INSTANCE == null) {
+         INSTANCE = new MultiTask();
+      }
+
+      return INSTANCE;
+   }
+
+   private void setInstance() {
+      INSTANCE = this;
+   }
+}
