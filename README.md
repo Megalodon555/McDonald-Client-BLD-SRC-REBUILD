@@ -31,7 +31,7 @@ Commands are typed in chat with the **`:`** prefix, e.g.:
 ```
 :help
 :bind AutoCrystal R
-:toggle Speed
+:toggle Sprint
 ```
 
 The default prefix is `:`. You can change it in the ClickGUI settings of the `Clickgui` module (`Prefix` setting), or in chat:
@@ -56,7 +56,7 @@ The default prefix is `:`. You can change it in the ClickGUI settings of the `Cl
 
 ## Modules
 
-The client comes with 70 modules across 6 categories.
+The client comes with 64 modules across 6 categories.
 
 ### Client
 
@@ -82,7 +82,6 @@ The client comes with 70 modules across 6 categories.
 | InfiniteRangeCA | Extended-range AutoCrystal variant. |
 | Killaura | Attacks nearby players automatically. |
 | OffhandCrystal | Switches/manages what is in your offhand (crystals, totems, etc.). |
-| SelfFill | Fills the hole you are standing in. |
 | Selftrap | Traps yourself in a defensive box. |
 | Surround | Surrounds you with obsidian/blocks. |
 
@@ -95,7 +94,6 @@ The client comes with 70 modules across 6 categories.
 | AutoRespawn | Automatically respawns you after death. |
 | BetterPortals | Tweaks portal rendering/behavior. |
 | BuildHeight | Allows placing blocks at/above the normal build height limit. |
-| BuildHeight | Second variant of BuildHeight (BuildHeight2). |
 | ChatSuffix | Modifies your chat messages (adds a suffix). |
 | Duel | Tracks players in 1v1/duel situations. |
 | ExtraTab | Extends the player list (Tab) overlay. |
@@ -111,12 +109,8 @@ The client comes with 70 modules across 6 categories.
 | Module | Description |
 | --- | --- |
 | Anchor | Disables movement over holes (keeps you out of holes). |
-| Flight | Fly. |
 | NoSlowDown | Prevents you from being slowed down (eating, blocking, webs, etc.). |
-| NoVoid | Keeps you from falling into the void. |
-| PacketFly | Fly using packets. |
 | ReverseStep | Step down blocks quickly. |
-| Speed | Increases movement speed. |
 | Sprint | Modifies/toggles sprinting. |
 | Step | Step up blocks without jumping. |
 | Velocity | Controls knockback velocity taken. |
